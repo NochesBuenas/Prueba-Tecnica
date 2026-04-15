@@ -1,0 +1,24 @@
+<div style="padding: 20px; font-family: sans-serif;">
+  <h1>Lista de Climas</h1>
+  
+  <table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #eee;">
+        <th style="padding: 8px;">Ciudad</th>
+        <th style="padding: 8px;">Temperatura</th>
+        <th style="padding: 8px;">Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of ciudades">
+        <td style="padding: 8px;">{{ c.nombre }}</td>
+        <td style="padding: 8px;">{{ c.temperatura }}°C</td>
+        <td style="padding: 8px;">{{ c.descripcion }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="ciudades.length === 0" style="margin-top: 20px; color: gray;">
+    Esperando datos de FastAPI...
+  </div>
+</div>
